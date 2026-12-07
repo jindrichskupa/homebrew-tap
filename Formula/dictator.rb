@@ -7,8 +7,8 @@
 class Dictator < Formula
   desc "One registry of Claude Code sessions across every repository"
   homepage "https://github.com/jindrichskupa/dictator"
-  url "https://github.com/jindrichskupa/dictator/archive/refs/tags/v0.5.0.tar.gz"
-  sha256 "4547f6dce6a0df9cb03368110ed2e936c397b8891bf35beef70e7fa9ec48edcc"
+  url "https://github.com/jindrichskupa/dictator/archive/refs/tags/v0.5.1.tar.gz"
+  sha256 "f9ea9a64f6bcaa57adbf4ed61ebdd98118ac1dac9cf2dab5478207d3e43c2333"
   license "MIT"
   head "https://github.com/jindrichskupa/dictator.git", branch: "master"
 
@@ -19,7 +19,8 @@ class Dictator < Formula
   def install
     # The plugin locates itself from its own path, so a plain copy is enough.
     prefix.install "dictator.plugin.zsh", "lib", "functions", "hooks", "tmux"
-    zsh_completion.install "functions/_dict"
+    # The line above moved functions/ away; link the completion from there.
+    zsh_completion.install_symlink prefix/"functions/_dict"
     doc.install "README.md"
   end
 
