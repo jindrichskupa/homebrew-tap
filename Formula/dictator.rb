@@ -7,8 +7,8 @@
 class Dictator < Formula
   desc "One registry of Claude Code sessions across every repository"
   homepage "https://github.com/jindrichskupa/dictator"
-  url "https://github.com/jindrichskupa/dictator/archive/refs/tags/v0.5.1.tar.gz"
-  sha256 "f9ea9a64f6bcaa57adbf4ed61ebdd98118ac1dac9cf2dab5478207d3e43c2333"
+  url "https://github.com/jindrichskupa/dictator/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "58e61a37e471a7cae9ec5adbc53384feee98815f389b7cf4d41dd3e4de386a1d"
   license "MIT"
   head "https://github.com/jindrichskupa/dictator.git", branch: "master"
 
@@ -18,7 +18,7 @@ class Dictator < Formula
 
   def install
     # The plugin locates itself from its own path, so a plain copy is enough.
-    prefix.install "dictator.plugin.zsh", "lib", "functions", "hooks", "tmux"
+    prefix.install "dictator.plugin.zsh", "lib", "agents", "functions", "hooks", "tmux"
     # The line above moved functions/ away; link the completion from there.
     zsh_completion.install_symlink prefix/"functions/_dict"
     doc.install "README.md"
@@ -44,6 +44,14 @@ class Dictator < Formula
           "command": "#{opt_prefix}/hooks/dict-status.sh ended" }] }]
 
       Without the hooks everything works except the state column.
+
+      Antigravity CLI (agy): merge into ~/.gemini/config/hooks.json
+
+        "dictator": {
+          "SessionStart":  [{ "type": "command", "command": "#{opt_prefix}/hooks/dict-agy.sh start" }],
+          "PreInvocation": [{ "type": "command", "command": "#{opt_prefix}/hooks/dict-agy.sh running" }],
+          "Stop":          [{ "type": "command", "command": "#{opt_prefix}/hooks/dict-agy.sh done" }]
+        }
     EOS
   end
 
