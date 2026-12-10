@@ -4,8 +4,8 @@
 class Helpers < Formula
   desc "Modular bash/zsh shell helpers for Git, GitLab, AWS, Kubernetes, and Terraform"
   homepage "https://github.com/jindrichskupa/helpers"
-  url "https://github.com/jindrichskupa/helpers/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "07059126f94db08d2b0304af9689b2d05b8a40ac4c7c6b6aeec6efa2e0a1a393"
+  url "https://github.com/jindrichskupa/helpers/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "ed9fea1b993a2e056f33ce13e0676a8e0ba49ad730cb5bce0cdf00cbc2bd0599"
   license "MIT"
   head "https://github.com/jindrichskupa/helpers.git", branch: "master"
 
@@ -13,7 +13,8 @@ class Helpers < Formula
   depends_on "jq"
 
   def install
-    prefix.install "init.sh", "config.example.sh", "lib", "modules"
+    prefix.install "init.sh", "config.example.sh", "lib", "modules", "completions"
+    zsh_completion.install_symlink Dir[prefix/"completions/_*"]
     bin.install Dir["bin/*"] if Dir.exist?("bin") && !Dir.empty?("bin")
     doc.install "README.md"
   end
