@@ -4,8 +4,8 @@
 class Helpers < Formula
   desc "Modular bash/zsh shell helpers for Git, GitLab, AWS, Kubernetes, and Terraform"
   homepage "https://github.com/jindrichskupa/helpers"
-  url "https://github.com/jindrichskupa/helpers/archive/refs/tags/v0.2.0.tar.gz"
-  sha256 "ed9fea1b993a2e056f33ce13e0676a8e0ba49ad730cb5bce0cdf00cbc2bd0599"
+  url "https://github.com/jindrichskupa/helpers/archive/refs/tags/v0.2.1.tar.gz"
+  sha256 "1beb7f89a515ccdc54463c565af7083fbdf829f5a78b721898174bc8042ca5db"
   license "MIT"
   head "https://github.com/jindrichskupa/helpers.git", branch: "master"
 
