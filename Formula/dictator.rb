@@ -7,8 +7,8 @@
 class Dictator < Formula
   desc "One registry of Claude Code sessions across every repository"
   homepage "https://github.com/jindrichskupa/dictator"
-  url "https://github.com/jindrichskupa/dictator/archive/refs/tags/v0.7.1.tar.gz"
-  sha256 "0fddcf5c37ac0749d1e60b8de0025212d1c9ae772510e4abb345669fe126ccfc"
+  url "https://github.com/jindrichskupa/dictator/archive/refs/tags/v0.8.0.tar.gz"
+  sha256 "3dc9b4ac70fe0d4345d25326268c537aea63838c9baf3ba248ce0408e65187cf"
   license "MIT"
   head "https://github.com/jindrichskupa/dictator.git", branch: "master"
 
