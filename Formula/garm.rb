@@ -5,26 +5,26 @@
 class Garm < Formula
   desc "Per-agent cloud credential broker with allowlists, TTLs, JIT approval, and kill-switch"
   homepage "https://github.com/jindrichskupa/garm"
-  version "0.2.0"
+  version "0.3.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/jindrichskupa/garm/releases/download/v#{version}/garm_#{version}_darwin_arm64.tar.gz"
-      sha256 "d2e7d52ad60316ce80ecf23437bac57e94af5e64284b946bda52a5037a624424"
+      sha256 "5163710ebad55d26c64fafbb7307d57bb15e19ed5630eff5ef1c48adc59de216"
     else
       url "https://github.com/jindrichskupa/garm/releases/download/v#{version}/garm_#{version}_darwin_amd64.tar.gz"
-      sha256 "959b2f5f3bf3b966d16294590d38f19b1a2e514a76d583a1175e09849d94e9fb"
+      sha256 "0bbc07f0d8c0bb250054c8c620ca40ccb92166a34c805a1b227967654c9f6ee5"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
       url "https://github.com/jindrichskupa/garm/releases/download/v#{version}/garm_#{version}_linux_arm64.tar.gz"
-      sha256 "a5d72a84339fb3bdf2f68a78819db5dd1bd55e1809e2b9f4f7599d4b206828ea"
+      sha256 "f972c0e9d6ceaa504700c5e7dea3c8834c55c7ea7d16d9244998c2370d9e4343"
     else
       url "https://github.com/jindrichskupa/garm/releases/download/v#{version}/garm_#{version}_linux_amd64.tar.gz"
-      sha256 "7302edbbd511fb4743b0957969b38e16faa8d5e0f9dd4809a1a63649f50cc1ef"
+      sha256 "56f2529d9ba6664c752973c12744575600f1ec1b2b5f461d4f897e7cee1c4347"
     end
   end
 
